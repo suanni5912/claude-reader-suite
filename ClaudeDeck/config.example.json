@@ -1,0 +1,18 @@
+{
+  "_comment": "ClaudeDeck 配置示例。把本文件复制为 config.json（放在 claude_reader.py 同目录），按需修改后生效。也可放在 ~/.claude/claudedeck.config.json。所有项均可省略，省略即用默认值。任何 JSON 语法错误都会被忽略并回退默认值。",
+
+  "_comment_port": "本地服务端口。默认 8765。被占用时改成别的（如 8766）。",
+  "port": 8765,
+
+  "_comment_default_cwd": "新对话的默认工作目录（决定 Claude 能访问哪些文件、自动放行删除的范围）。留空字符串则用当前用户主目录。示例：\"C:/Users/me/projects\"。",
+  "default_cwd": "",
+
+  "_comment_browser": "启动时如何打开页面：\"edge\"=优先用 Edge 的 app 窗口（默认），\"default\"=系统默认浏览器，\"none\"=不自动打开（自己复制网址）。",
+  "browser": "edge",
+
+  "_comment_auto_approve_roots": "可自动放行【删除】的工作区根目录列表（目标全部落在这些目录之内、且不触及保护区时，删除命令免人工批准）。留空数组则回退到 default_cwd。环境变量 READER_AUTO_ROOTS（分号分隔）优先级更高。示例：[\"C:/Users/me/projects\", \"D:/work\"]。",
+  "auto_approve_roots": [],
+
+  "_comment_protected_paths": "额外的受保护路径/关键字（小写子串匹配）。命令文本里出现其中任一就【绝不】自动放行，必须人工确认。会并入内置保护清单（onedrive、windows、system32、.claude 等）。示例：[\"C:/Users/me/important\", \"backup\"]。",
+  "protected_paths": []
+}

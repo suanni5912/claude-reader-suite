@@ -1,0 +1,33 @@
+{
+  "_comment": "ClaudeDeck Pro Max 配置示例。把本文件复制成 config.json（放在 claude_reader.py 同目录），按需修改后保存即可。也可放到 ~/.claude/claudedeck.config.json（同名键会覆盖同目录 config.json）。文件缺失或 JSON 写错都会被静默忽略、回退到内置默认值。所有 _comment 字段仅作说明，可保留也可删除。",
+
+  "port": 8765,
+  "_comment_port": "本地服务监听端口。默认 8765；若被占用可改成别的（如 8800）。",
+
+  "default_cwd": "",
+  "_comment_default_cwd": "新对话/默认工作目录（决定网页内对话时 Claude 能访问哪些文件）。留空 = 使用当前用户主目录。示例：\"C:\\\\Users\\\\me\\\\projects\" 或 \"D:\\\\work\"。注意 Windows 路径里的反斜杠在 JSON 中要写成双反斜杠。",
+
+  "auto_approve_roots": [],
+  "_comment_auto_approve_roots": "删除命令自动放行的工作区根目录列表：只有删除目标完全落在这些目录之内时才自动执行，否则转人工批准。留空 = 回退到 default_cwd。示例：[\"D:\\\\work\", \"C:\\\\Users\\\\me\\\\projects\"]。环境变量 READER_AUTO_ROOTS（分号分隔）可临时覆盖本项。",
+
+  "protected_paths": [],
+  "_comment_protected_paths": "额外的受保护路径子串（不区分大小写），会与内置的系统/敏感目录清单合并。命令文本里出现任一子串就绝不自动放行、一律转人工批准；同时也会写进给模型的安全提示里。示例：[\"onedrive\", \"backup\", \"D:\\\\important\"]。",
+
+  "browser": "edge",
+  "_comment_browser": "启动时自动打开浏览器的方式：\"edge\"=用 Microsoft Edge 的独立应用窗口（默认，支持网页内「关闭阅读器」自关）；\"default\"=系统默认浏览器；\"none\"=不自动打开，自己手动访问网址。",
+
+  "push": {
+    "_comment": "手机微信推送（WxPusher）。默认关闭——公开发布时不会向任何人发消息。要用：把 enabled 设为 true，并填上【你自己的】WxPusher 应用 app_token 和接收用户的 uids（在 https://wxpusher.zjiecode.com 申请）。enabled 为 true 但 app_token 或 uids 为空时同样不会发送。",
+    "enabled": false,
+    "wxpusher": {
+      "app_token": "",
+      "uids": []
+    }
+  },
+
+  "remote_approve": {
+    "_comment": "远程批准：在手机/外部用一条 HTTP 回 \"yes 编号\" 就能批准并代跑待执行的 shell 命令。注意它会在本机【真的执行】命令，存在风险，因此默认完全关闭（关闭时所有 /api/remote/* 端点回 404）。开启时必须：①服务只绑 127.0.0.1（本机回环）；②每次请求带与下面 shared_secret 一致的密钥（JSON 体 secret 字段或 X-Reader-Secret 请求头），否则 403。请设置一个足够长的随机 shared_secret。想从外网用，请自行在信任的反代/隧道上再加鉴权，切勿把回环口直接暴露到公网。",
+    "enabled": false,
+    "shared_secret": ""
+  }
+}
