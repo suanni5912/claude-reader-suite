@@ -6,13 +6,20 @@ A local, offline, **zero-dependency** (Python standard library only) tool to rea
 
 The suite ships in **three tiers**, from a pure read-only viewer up to a full chat-and-approve console with phone notifications. Pick the smallest tier that does what you need.
 
+> 🧭 **New here? Just download everything and try it.** Click the green **`< > Code` → Download ZIP** (the whole repo is tiny and all three tiers come bundled), unzip, and open the folder you want — then double-click its `.bat`:
+> - **Just want to read past sessions?** → `ClaudeReader`
+> - **Want to chat & branch in the browser?** → `ClaudeDeck`
+> - **Want phone push + remote approval too?** → `ClaudeDeck-ProMax`
+>
+> Not sure? Start with **`ClaudeDeck-ProMax`** — it includes everything, and push / remote approval stay **off** until you switch them on, so out of the box it behaves exactly like `ClaudeDeck`.
+
 ## Three tiers
 
 | Tier | What it is | Pros | Cons |
 | --- | --- | --- | --- |
 | **Claude Reader** (`./ClaudeReader`) | Pure read-only viewer of `~/.claude/projects` JSONL | No in-page command execution — read-only; the only actions are user-clicked (open a terminal, or send a file to the Recycle Bin); simplest; closest to cross-platform; safe to share | View only — no chat, branch, approval, or push |
 | **ClaudeDeck** (`./ClaudeDeck`) | Reader + in-page chat + 分支对话 branch dialogue + capability-based smart approval, fully local | Chat & branch off any session in-browser; safe read-only ops auto-approve; no network/push surface | Windows + Edge + Claude Code CLI required; approval is static-scan, not a sandbox; single machine |
-| **ClaudeDeck Pro Max** (`./ClaudeDeck-ProMax`) | Everything + phone push (WxPusher) + remote approval | Get notified on your phone; approve commands remotely while away | Largest surface; needs WxPusher setup; remote approval runs shell commands — localhost + shared-secret only |
+| **ClaudeDeck Pro Max** (`./ClaudeDeck-ProMax`) | Everything + phone push (WxPusher) + remote approval | Get notified on your phone; approve commands remotely while away — **something a plain terminal Claude Code session can't do** | Largest surface; needs WxPusher setup; remote approval runs shell commands — localhost + shared-secret only |
 
 > ⚠️ **In-page (browser) chat is not a full terminal.** It runs `claude -p` headless and **CANNOT** use: Workflow / multi-agent orchestration, the `ultracode`/max-effort multi-agent paths, ToolSearch / deferred tools, background scheduling (cron/loops), or external-link tools. It also cannot run JS scripts — only shell commands you approve. When a task needs any of those, click **▶ 在终端中继续对话 (Continue in terminal)** to open a real Claude Code terminal on that session.
 
@@ -151,6 +158,8 @@ This is **why the effort dropdown stops at 5 levels and excludes `ultracode`.** 
 ## Continue in terminal vs in-page chat
 
 Use **in-page chat** for quick, interactive turns: ask a follow-up, branch a conversation, run and approve simple shell commands — all without leaving the browser. Reach for **▶ 在终端中继续对话 (Continue in terminal)** the moment a task needs anything the headless path can't do — multi-agent orchestration, `ultracode`/max-effort, ToolSearch / deferred tools, cron/background loops, external-link tools, or running JS scripts. The button hands the exact same session off to a real Claude Code terminal, so you lose no context — you just gain the full toolset.
+
+**The reverse is also true — some things only the in-page chat can do.** Phone push (WxPusher) and remote approval (approve a command from your phone by replying `yes <N>` while you're away) are built into **ClaudeDeck Pro Max's** local server and work **only through its in-page chat** — a plain `claude` terminal session (including the one opened by *Continue in terminal*) has no way to ping your phone or accept a remote approval. So: reach for the terminal when you need the heavy multi-agent toolset; stay in Pro Max's in-page chat when you want to be reachable on your phone and approve commands on the go.
 
 ## Privacy & security notes
 
